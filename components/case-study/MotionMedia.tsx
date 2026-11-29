@@ -91,7 +91,7 @@ export function PlayerVideo({
 }
 
 /**
- * Browser chrome with a URL bar and a "Try the live site" link.
+ * Browser chrome with a URL bar and a "See the live site" link.
  * Pass `src` for a looping screen recording, or `iframeSrc` for a live embed
  * (only works when the site allows framing). The iframe ignores the pointer until
  * clicked so it doesn't trap page scrolling.
@@ -128,7 +128,7 @@ export function BrowserFrame({
           rel="noopener noreferrer"
           className="shrink-0 text-xs font-medium text-gray-900 underline underline-offset-2 hover:text-gray-600"
         >
-          Try the live site ↗
+          See the live site ↗
         </a>
       </div>
       {iframeSrc ? (

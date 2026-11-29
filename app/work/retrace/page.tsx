@@ -194,7 +194,6 @@ export default function RetraceCaseStudyPage() {
 
           <div>
             <PlayerVideo src={`${ASSETS}/RetraceGlassesDemo.webm`} aspect="16 / 9" className="rounded-lg border border-gray-200" />
-            <Caption>Glasses demo</Caption>
           </div>
 
           <BrowserFrame iframeSrc="https://www.retracelab.com/" url="https://www.retracelab.com/" aspect="16 / 10" title="retracelab.com" />
