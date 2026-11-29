@@ -68,7 +68,6 @@ export default function RetraceCaseStudyPage() {
 
       <ContentSection id="highlights" title="Project Highlights">
         <MediaContainer className="mb-12 mt-0">
-          {/* Trailer. TODO: confirm v1.2 is the trailer cut. */}
           <PlayerVideo src={`${ASSETS}/v1.2.webm`} aspect="16 / 9" className="max-w-6xl" />
         </MediaContainer>
 
@@ -154,7 +153,7 @@ export default function RetraceCaseStudyPage() {
       <ContentSection id="solution" title="The Final Solution" className="bg-gray-50">
         <div className="prose prose-gray max-w-3xl mx-auto mb-8">
           <p className="text-lg text-gray-600">
-            Retrace has three modes, designed to work without needing your hands or eyes on a screen.
+            Retrace has three modes and two design principles, built to work without needing your hands or eyes on a screen.
           </p>
           <ul className="text-lg text-gray-600 list-disc pl-6 space-y-2 mt-4">
             <li>
@@ -185,7 +184,6 @@ export default function RetraceCaseStudyPage() {
         <BentoGrid variant="solution">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
-              {/* TODO: confirm Expert43ratio = Capture and Learner43ratio = Coach. */}
               <MotionVideo src={`${ASSETS}/Expert43ratio.webm`} className="rounded-lg border border-gray-200" />
               <Caption>Capture</Caption>
             </div>

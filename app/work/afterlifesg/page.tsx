@@ -10,6 +10,8 @@ import { BentoGrid } from "@/components/case-study/BentoGrid"
 import { TabsSection } from "@/components/case-study/TabsSection"
 import { MotionVideo, BrowserFrame } from "@/components/case-study/MotionMedia"
 
+const SECTIONS = ["problem", "highlights", "research", "solution", "retro"]
+
 export default function AfterLifeSGCaseStudyPage() {
   const caseStudy = {
     title: "AfterLifeSG",
@@ -33,6 +35,7 @@ export default function AfterLifeSGCaseStudyPage() {
       role={caseStudy.role}
       duration={caseStudy.duration}
       responsibilities={caseStudy.responsibilities}
+      sections={SECTIONS}
     >
       <ContentSection id="problem" title="The Problem" className="bg-gray-50">
         <div className="prose prose-gray max-w-3xl mx-auto">
@@ -194,7 +197,6 @@ export default function AfterLifeSGCaseStudyPage() {
             url="https://www.afterlifesg.gov.sg/ias"
             aspect="16 / 9"
           />
-          <MotionVideo src="/case-studies/afterlifesg/memorial-tile-motion.webm" />
         </BentoGrid>
       </ContentSection>
 
@@ -213,7 +215,7 @@ export default function AfterLifeSGCaseStudyPage() {
         </div>
       </ContentSection>
 
-      <NextProject title="Retrace" description="Coming soon" href="/work/retrace" />
+      <NextProject title="Retrace" description="Record once. Coach forever." href="/work/retrace" />
     </CaseStudyLayout>
   )
 }

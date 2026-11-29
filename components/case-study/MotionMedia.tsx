@@ -1,21 +1,71 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 
-/** Muted, looping, autoplaying WebM, for screen recordings and motion explainers. */
-export function MotionVideo({ src, className = "" }: { src: string; className?: string }) {
+/**
+ * Muted looping video that only plays while on screen, and never autoplays for
+ * visitors who prefer reduced motion (they get native controls instead).
+ */
+function AutoplayVideo({
+  src,
+  className = "",
+  style,
+  label,
+}: {
+  src: string
+  className?: string
+  style?: React.CSSProperties
+  label?: string
+}) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [reduceMotion, setReduceMotion] = useState(false)
+
+  useEffect(() => {
+    setReduceMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  }, [])
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video || reduceMotion) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {})
+        else video.pause()
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [reduceMotion])
+
   return (
     <video
+      ref={ref}
       src={src}
-      autoPlay
       loop
       muted
       playsInline
+      controls={reduceMotion}
       preload="metadata"
-      className={cn("w-full h-auto mx-auto block", className)}
+      aria-label={label}
+      className={className}
+      style={style}
     />
   )
+}
+
+/** Muted, looping WebM, for screen recordings and motion explainers. */
+export function MotionVideo({
+  src,
+  className = "",
+  label = "Looping product recording",
+}: {
+  src: string
+  className?: string
+  label?: string
+}) {
+  return <AutoplayVideo src={src} label={label} className={cn("w-full h-auto mx-auto block", className)} />
 }
 
 /** Click-to-play WebM with controls and sound, for trailers and demos. */
@@ -104,44 +154,14 @@ export function BrowserFrame({
             </button>
           )}
         </div>
-      ) : (
-        <video
+      ) : src ? (
+        <AutoplayVideo
           src={src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
+          label={`${title} screen recording`}
           className="block w-full h-auto"
           style={{ aspectRatio: aspect }}
         />
-      )}
-    </div>
-  )
-}
-
-/** Clearly labelled stand-in for media that hasn't arrived yet. Remove once real media is in. */
-export function MediaPlaceholder({
-  label,
-  aspect = "16 / 9",
-  className = "",
-}: {
-  label: string
-  aspect?: string
-  className?: string
-}) {
-  return (
-    <div
-      className={cn(
-        "flex w-full items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-100 p-6 text-center text-sm text-gray-500",
-        className,
-      )}
-      style={{ aspectRatio: aspect }}
-    >
-      <span>
-        <strong className="block text-gray-600">PLACEHOLDER</strong>
-        {label}
-      </span>
+      ) : null}
     </div>
   )
 }
