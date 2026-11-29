@@ -10,6 +10,27 @@ import { GridBackground } from "@/components/GridBackground"
 
 const caseStudies = [
   {
+    id: "project-afterlifesg",
+    title: "AfterLifeSG",
+    description: "A gentler way to remember loved ones. From hackathon prototype to a 5,301-visitor public officer pilot.",
+    imageUrl: "/case-studies/afterlifesg/thumbnail.webp",
+    videoUrl: "/case-studies/afterlifesg/thumbnail_hover.mp4",
+    slug: "afterlifesg",
+    thumbnailTextColor: "text-[#2e2e2e]",
+    thumbnailTextColorOnHover: "text-[#2e2e2e]",
+    autoplayOnMobile: true,
+  },
+  {
+    id: "project-retrace",
+    title: "Retrace",
+    description: "Record a task once, coach every learner hands-free on smart glasses. 2nd place at XRCC 2026.",
+    imageUrl: "/case-studies/retrace/thumbnail.webp",
+    videoUrl: "/case-studies/retrace/thumbnail_hover.mp4",
+    slug: "retrace",
+    thumbnailTextColor: "text-white",
+    thumbnailTextColorOnHover: "text-white",
+  },
+  {
     id: "project-1",
     title: "Insight",
     description: "HDB BTO Unit Selection empowered by XR",
