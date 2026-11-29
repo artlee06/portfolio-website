@@ -16,10 +16,10 @@ interface CaseStudyLayoutProps {
   subtitle: string
   role: string
   duration: string
-  responsibilities: string[]
+  responsibilities?: string[]
 }
 
-export function CaseStudyLayout({ children, title, subtitle, role, duration, responsibilities }: CaseStudyLayoutProps) {
+export function CaseStudyLayout({ children, title, subtitle, role, duration, responsibilities = [] }: CaseStudyLayoutProps) {
   const sections = ["problem", "highlights", "research", "evolution", "solution", "impact", "retro"]
   const { activeSection, handleAnchorClick } = useIntersectionObserver({ sections })
   const isHeroPassed = useScrollPosition({ threshold: 0.8 })
@@ -75,13 +75,15 @@ export function CaseStudyLayout({ children, title, subtitle, role, duration, res
             <p className="text-gray-600 font-inter text-base">{duration}</p>
           </ProjectDetail>
 
-          <ProjectDetail label="Responsibilities">
-            <ul className="list-disc list-inside text-gray-600 font-inter text-base">
-              {responsibilities.map((responsibility, index) => (
-                <li key={index}>{responsibility}</li>
-              ))}
-            </ul>
-          </ProjectDetail>
+          {responsibilities.length > 0 && (
+            <ProjectDetail label="Responsibilities">
+              <ul className="list-disc list-inside text-gray-600 font-inter text-base">
+                {responsibilities.map((responsibility, index) => (
+                  <li key={index}>{responsibility}</li>
+                ))}
+              </ul>
+            </ProjectDetail>
+          )}
         </div>
 
         {/* Main Content */}

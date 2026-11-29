@@ -8,57 +8,7 @@ import { Subheader } from "@/components/case-study/Typography"
 import { MediaContainer } from "@/components/case-study/HelperComponents"
 import { BentoGrid } from "@/components/case-study/BentoGrid"
 import { TabsSection } from "@/components/case-study/TabsSection"
-import { cn } from "@/lib/utils"
-
-function MotionVideo({ src, className = "" }: { src: string; className?: string }) {
-  return (
-    <video
-      src={src}
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="metadata"
-      className={cn("w-full h-auto mx-auto block", className)}
-    />
-  )
-}
-
-function BrowserFrame({ src, url, aspect }: { src: string; url: string; aspect: string }) {
-  const display = url.replace(/^https?:\/\//, "")
-  return (
-    <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-      <div className="flex items-center gap-3 border-b border-gray-200 bg-gray-50 px-4 py-2.5">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
-        </div>
-        <div className="min-w-0 flex-1 truncate rounded-md bg-white border border-gray-200 px-3 py-1 text-xs text-gray-500">
-          {display}
-        </div>
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 text-xs font-medium text-gray-900 underline underline-offset-2 hover:text-gray-600"
-        >
-          Try the live site ↗
-        </a>
-      </div>
-      <video
-        src={src}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        className="block w-full h-auto"
-        style={{ aspectRatio: aspect }}
-      />
-    </div>
-  )
-}
+import { MotionVideo, BrowserFrame } from "@/components/case-study/MotionMedia"
 
 export default function AfterLifeSGCaseStudyPage() {
   const caseStudy = {
