@@ -73,27 +73,26 @@ export default function RetraceCaseStudyPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <HighlightCard
-            number="2nd"
-            label="Place"
+            number="2nd Place"
+            label="Award"
+            description="at the XRCC 2026 finals in Berlin"
+          />
+          <HighlightCard
+            number="Best Trailer"
+            label="Award"
             description="at the XRCC 2026 finals in Berlin"
           />
           <HighlightCard
             number="4 weeks"
             label="Idea to app"
-            description="from idea to a working app, built by a team of 2"
-          />
-          <HighlightCard
-            number="1"
-            label="App on TestFlight"
-            description="working on iPhone alone or with Ray-Ban Meta glasses"
+            description="from idea to a working app, built by a team of 2. On TestFlight for iPhone alone or with Ray-Ban Meta glasses"
           />
         </div>
       </ContentSection>
 
       <ContentSection id="research" title="Choosing the Direction" className="bg-gray-50">
         <div className="max-w-3xl mx-auto">
-          <p className="text-base italic text-gray-500">Concept Exploration, Mentor Feedback</p>
-          <p className="text-lg text-gray-600 mt-6">
+          <p className="text-lg text-gray-600">
             Before Retrace, I explored three other ideas for the hackathon: a retail sales co-pilot, a pill identifier
             for clinical staff, and an exercise HUD for older adults. Three things shaped what came next:
           </p>
