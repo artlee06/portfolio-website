@@ -9,8 +9,12 @@ import { MediaContainer } from "@/components/case-study/HelperComponents"
 import { BentoGrid } from "@/components/case-study/BentoGrid"
 import { TabsSection } from "@/components/case-study/TabsSection"
 import { MotionVideo, BrowserFrame } from "@/components/case-study/MotionMedia"
+import { ZoomableImage } from "@/components/case-study/ZoomableImage"
 
-const SECTIONS = ["problem", "highlights", "research", "solution", "retro"]
+const SECTIONS = ["problem", "highlights", "research", "solution", "press", "retro"]
+
+const STRAITS_TIMES_URL =
+  "https://www.straitstimes.com/tech/digital-memorial-ai-voice-bot-to-practice-mother-tongue-among-new-tech-trialled-by-govt"
 
 export default function AfterLifeSGCaseStudyPage() {
   const caseStudy = {
@@ -100,6 +104,17 @@ export default function AfterLifeSGCaseStudyPage() {
           <ul className="text-lg text-gray-600 list-disc pl-6 space-y-2">
             <li>
               <strong>3 chapters:</strong> launch, reposition, rebrand
+            </li>
+            <li>
+              <strong>In the news:</strong> featured in{" "}
+              <a
+                href={STRAITS_TIMES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#2e2e2e] underline underline-offset-4"
+              >
+                The Straits Times ↗
+              </a>
             </li>
           </ul>
           <p className="text-base italic text-gray-500 mt-6">
@@ -200,7 +215,33 @@ export default function AfterLifeSGCaseStudyPage() {
         </BentoGrid>
       </ContentSection>
 
-      <ContentSection id="retro" title="Retrospective &amp; Learnings" className="bg-gray-50">
+      <ContentSection id="press" title="In the Press" className="bg-gray-50">
+        <div className="prose prose-gray max-w-3xl mx-auto mb-8">
+          <p className="text-lg text-gray-600">
+            The Straits Times covered AfterLifeSG at the 2025 GovTech Innovation Day (Nov 13), where it was one of
+            more than 20 tech prototypes on display.{" "}
+            <a
+              href={STRAITS_TIMES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#2e2e2e] underline underline-offset-4"
+            >
+              Read the article ↗
+            </a>
+          </p>
+        </div>
+        <MediaContainer className="mt-0" caption="Clipping from The Straits Times. Photo: Lim Yaohui, ST.">
+          <ZoomableImage
+            src="/case-studies/afterlifesg/straits-times-feature.webp"
+            alt="Straits Times clipping headlined 'Digital memorial, mother tongue AI voice bot among new tech trialled', with a photo of the AfterLifeSG team at their GovTech Innovation Day booth"
+            width={1260}
+            height={872}
+            className="max-w-4xl"
+          />
+        </MediaContainer>
+      </ContentSection>
+
+      <ContentSection id="retro" title="Retrospective &amp; Learnings">
         <div className="prose prose-gray max-w-3xl mx-auto">
           <div className="pb-8">
             <Subheader>Wearing two hats</Subheader>
