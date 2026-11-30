@@ -14,6 +14,8 @@ type CaseStudy = {
   videoUrl?: string
   slug: string
   comingSoon?: boolean
+  // Touch devices have no hover, so only tiles that opt in autoplay their video on mobile
+  autoplayOnMobile?: boolean
 }
 
 interface CaseStudyCardProps {
@@ -47,7 +49,6 @@ export function CaseStudyCard({
   const isHovered = externalIsHovered !== undefined ? externalIsHovered : internalIsHovered
   const isAnyHovered = externalIsAnyHovered !== undefined ? externalIsAnyHovered : false
 
-  const isFirstProject = caseStudy.id === "project-1"
   const isResumeBoost = caseStudy.slug === "resumeboost"
 
   // Get the URL for the case study - now all case studies are under /work/
@@ -138,7 +139,7 @@ export function CaseStudyCard({
 
           {/* Image or Video */}
           <div className="absolute inset-0">
-            {(isHovered || (isMobile && isFirstProject)) && caseStudy.videoUrl ? (
+            {(isHovered || (isMobile && caseStudy.autoplayOnMobile)) && caseStudy.videoUrl ? (
               <video src={caseStudy.videoUrl} autoPlay loop muted playsInline className="w-full h-full object-cover" />
             ) : (
               <Image
